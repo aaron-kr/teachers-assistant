@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Privacy safety net: blocks commits that look like student data.
+# Enable once per clone:  git config core.hooksPath .githooks
+# Bypass only if you are SURE (e.g. a false positive):  git commit --no-verify
+fail=0
+
+# 1. data files never belong in this repo
+bad_files=$(git diff --cached --name-only --diff-filter=ACM | grep -Ei '\.(xlsx|xls|csv|tsv|docx|hwp|hwpx|zip|sqlite|db)$')
+if [ -n "$bad_files" ]; then
+  echo "pre-commit: data files are not allowed here (keep them in your class folders):"; echo "$bad_files" | sed 's/^/  /'; fail=1
+fi
+
+# 2. added lines that look like student numbers or e-mail addresses
+added=$(git diff --cached -U0 --diff-filter=ACM | grep -E '^\+' | grep -vE '^\+\+\+')
+ids=$(echo "$added" | grep -oE '(^|[^0-9])(19|20)[0-9]{7,8}([^0-9]|$)' | grep -oE '[0-9]{9,10}' | grep -vxE '202612345|20261234|2026123456' | sort -u)
+mails=$(echo "$added" | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' | grep -viE '@(example\.(com|org)|anthropic\.com)$' | sort -u)
+if [ -n "$ids" ]; then echo "pre-commit: numbers that look like student numbers:"; echo "$ids" | sed 's/^/  /'; fail=1; fi
+if [ -n "$mails" ]; then echo "pre-commit: e-mail addresses:"; echo "$mails" | sed 's/^/  /'; fail=1; fi
+
+if [ $fail -ne 0 ]; then echo "Commit blocked. Remove the data (student data stays on this computer)."; exit 1; fi
+exit 0

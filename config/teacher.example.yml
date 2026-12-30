@@ -1,0 +1,23 @@
+# Copy to config/teacher.yml (or run /ta-setup). Your rules, not student data.
+name: Prof. Example
+admin_language: en            # language the TA uses with you
+weekly_update: saturday       # the day /saturday is for
+
+grading:
+  floor: C0                   # lowest grade you give unless attendance fails (null = no floor)
+  f_only_for: attendance      # when F is used
+  regrade_window_days: 7
+  makeup:
+    excused: -5               # points off a make-up test (out of 100)
+    unexcused_cap: 75         # highest score for an unexcused make-up (null = no make-up)
+    format: in person, on paper
+
+schools:
+  - abbr: abc                 # short id used in terms/*.yml
+    name: ABC University
+    students: korean          # korean | international | mixed
+    grading: relative         # relative (curve, capped A share) | absolute (cutoffs)
+    cutoffs: { A+: 95, A0: 90, B+: 85, B0: 80, C+: 75, C0: 70, D+: 65, D0: 60 }
+    a_share_max: 0.30         # relative only
+    attendance_system: school LMS
+    grade_entry: school portal

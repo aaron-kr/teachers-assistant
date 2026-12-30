@@ -1,0 +1,16 @@
+# Copy to config/storage.yml. WHERE things live. Paths only, never contents.
+accounts:                     # describe accounts by role; no passwords, no addresses needed
+  classroom:
+    role: Google Classroom, student e-mail, active course files
+    drive_path: null          # e.g. K:/My Drive when Google Drive for desktop mounts it
+  archive:
+    role: long-term archive (keep student work N years)
+    drive_path: null          # e.g. G:/My Drive/Archive
+
+local:
+  classes: C:/Users/you/Desktop/Classes      # one folder per term: "2027-1 CLASSES/<n> - SCHOOL - Course"
+  private_out: C:/Users/you/ta-private/out   # analysis outputs (student data, never in git)
+
+retention_years: 5
+tools:                        # scripts the TA may run (other repos)
+  # grading: C:/path/to/grading-tools

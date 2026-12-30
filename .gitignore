@@ -1,0 +1,15 @@
+# Student data and exports never go in this repo (see CLAUDE.md rule 2)
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.docx
+*.hwp
+*.hwpx
+*.zip
+*.sqlite
+*.db
+private/
+out/
+# Claude Code local settings
+.claude/settings.local.json

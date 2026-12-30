@@ -1,0 +1,20 @@
+# Copy to config/terms/<YYYY-S>.yml (2027-1, 2027-winter ...). One file per term.
+term: 2027-1
+start: 2027-03-02
+end: 2027-06-20
+final_call_week: 14           # week the final homework call is announced
+final_deadline: null          # Sunday 23:59 of the last class week (YYYY-MM-DD)
+grades_due: null
+
+courses:
+  - id: abc-db                # short id
+    title: Database Design
+    school: abc               # abbr from teacher.yml
+    day: Tue
+    language: ko
+    grading: relative         # overrides the school default if set
+    weights: { attendance: 10, homework: 30, midterm: 30, final: 30 }
+    class_folder: "2027-1 CLASSES/1 - ABC - DB"   # under storage.local.classes
+    submissions: [github-classroom]               # github-classroom | google-classroom | lms | paper
+    course_page: null
+    notes: ""
