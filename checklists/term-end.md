@@ -9,4 +9,5 @@
 - [ ] Enter grades in the school portal; keep a copy of the submitted file
 - [ ] Complaint season: use `/complaint` for each
 - [ ] Archive the term (class folder → archive location in `storage.yml`; keep `retention_years`)
+- [ ] 3 weeks after submitting grades: wipe student details from the assistant's memory, logs, scratch files and online test servers (`knowledge/privacy.md` → Retention)
 - [ ] Retro: turn this term's log and frustrations into knowledge files
