@@ -27,6 +27,7 @@ Use only `/saturday` for your first term. Add the rest when you need them.
 | `knowledge/` | Your rules and habits, one topic per file, with an `INDEX.md` |
 | `checklists/` | Term start, every Saturday, term end |
 | `.claude/skills/` | `/saturday`, `/complaint`, `/term-end`, `/ta-setup` |
+| `SOURCES.example.md` | Copy to `SOURCES.md`: where each shared fact lives and every place it is copied |
 | `logs/` | Exceptions and session notes: what happened and which rule applied, never who |
 | `.githooks/pre-commit` | Blocks commits that look like student data |
 
